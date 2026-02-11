@@ -6,18 +6,20 @@ public class EvenOdd {
     public static void evenOdd(int[] arr) {
         System.out.print("Even elements are : ");
         for (int x : arr) {
-            if (x % 2 == 0) {
+            // Changed to bitwise & 1 == 0 - faster than % 2 for even check
+            if ((x & 1) == 0) {
                 System.out.print(x + " ");
             }
         }
         System.out.println();
         System.out.print("Odd elements are : ");
         for (int x : arr) {
-            if (x % 2 != 0) {
+            // Changed to bitwise & 1 != 0 - faster than % 2 != 0 for odd check
+            if ((x & 1) != 0) {
                 System.out.print(x + " ");
             }
-
         }
+        System.out.println(); // Added newline for cleaner output
     }
 
     public static void main(String[] args) {
@@ -30,5 +32,8 @@ public class EvenOdd {
             arr[i] = sc.nextInt();
         }
         evenOdd(arr);
+
+        // Close the Scanner to free resources and avoid memory leaks
+        sc.close();
     }
 }
